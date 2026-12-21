@@ -1,0 +1,21 @@
+.member-form, #notice { max-width: 800px; }
+.member-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: clamp(20px, 3vw, 40px);
+  gap: 24px;
+}
+.member-form label { display: grid; gap: 8px; color: var(--petrol); font-size: .9rem; font-weight: 600; min-width: 0; }
+.member-form .field { font: 400 1rem var(--body, 'DM Sans', sans-serif); min-width: 0; min-height: 48px; }
+.member-form textarea { resize: vertical; }
+.member-form select { appearance: auto; }
+.member-form .wide { grid-column: 1 / -1; }
+.member-form button { justify-self: start; }
+#notice { margin-top: 16px; }
+#no-saves { text-align: center; padding: 48px 16px; }
+#no-saves p { margin: 8px 0 24px; }
+#no-saves a { width: fit-content; margin: auto; }
+@media (max-width: 640px) {
+  .member-form { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .member-form button { justify-self: stretch; }
+}

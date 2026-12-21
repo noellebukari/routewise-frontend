@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-GH">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Explore Routes · RouteWise Commute</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/dmsans.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/routes.css">
+    <script src="/js/shell.js" defer></script>
+    <script src="/js/bookmarks.js" defer></script>
+    <script src="/js/script.js" defer></script>
+    <script src="/js/session.js" defer></script>
+  </head>
+  <body class="directory">
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="workspace">
+      <main id="main" tabindex="-1">
+        <p class="message message-error" id="session-error" role="status" hidden></p>
+        <section class="route-banner" aria-labelledby="directory-title">
+          <div>
+            <h1 id="directory-title">Explore <em>routes.</em></h1>
+            <p>Compare fares, journey times and transport options across Accra.</p>
+          </div>
+          <img src="/transit-map.svg" alt="">
+        </section>
+        <form class="filters card" id="finder" role="search" aria-label="Filter routes">
+          <div class="places">
+            <label>Starting location
+              <input class="field" name="origin" list="origin-options" placeholder="Where from?" autocomplete="off" maxlength="120">
+            </label>
+            <button type="button" class="icon-button" id="swap" aria-label="Swap locations" title="Swap locations">
+              <svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow-up-down"/></svg>
+            </button>
+            <label>Destination
+              <input class="field" name="destination" list="destination-options" placeholder="Where to?" autocomplete="off" maxlength="120">
+            </label>
+          </div>
+          
+          <label>Transport mode
+            <span class="mode">
+              <svg class="icon" aria-hidden="true"><use href="/icons.svg#bus-front"/></svg>
+              <select name="transit_mode">
+                <option value="">All modes</option>
+                <option>Tro-tro</option>
+                <option>Shared Taxi</option>
+                <option>Bus</option>
+              </select>
+              <svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron-down"/></svg>
+            </span>
+          </label>
+          <div class="prices">
+            <label>Min fare (GH₵)
+              <input class="field" name="min_fare" inputmode="decimal" placeholder="0.00" aria-describedby="fare-error">
+            </label>
+            <label>Max fare (GH₵)
+              <input class="field" name="max_fare" inputmode="decimal" placeholder="Any" aria-describedby="fare-error">
+            </label>
+          </div>
+          <button type="submit" class="btn btn-primary">
+            <svg class="icon" aria-hidden="true"><use href="/icons.svg#search"/></svg>Search
+          </button>
+          <p id="fare-error" role="alert" hidden></p>
+        <datalist id="origin-options"></datalist>
+            <datalist id="destination-options"></datalist>
+          </form>
+        <section id="explore" tabindex="-1" aria-labelledby="route-title">
+          <div class="section-head">
+            <h2 id="route-title" aria-live="polite">Routes</h2>
+            <button class="link-button" id="clear" type="button">Clear filters</button>
+          </div>
+          <p class="disclaimer" hidden>Demo routes use illustrative fares and travel times.</p>
+          <div id="results" aria-live="polite" aria-busy="true">Loading routes…</div>
+          <div role="navigation" id="pagination" aria-label="Route pages" hidden>
+            <button class="btn btn-secondary" value="-1">Previous</button>
+            <span aria-live="polite"></span>
+            <button class="btn btn-secondary" value="1">Next</button>
+          </div>
+        </section>
+      </main>
+    </div>
+    <p class="save-feedback" role="status" hidden></p>
+    <dialog id="signin-prompt" aria-labelledby="prompt-title" class="card">
+      <h2 id="prompt-title">Save your favourite routes</h2>
+      <p>Sign in to keep this route handy for your next trip.</p>
+      <form method="dialog">
+        <button class="btn btn-secondary">Not now</button>
+        <a class="btn btn-primary" href="/login.html">Sign In</a>
+      </form>
+    </dialog>
+  </body>
+</html>

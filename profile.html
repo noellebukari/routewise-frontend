@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en-GH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My profile · RouteWise Commute</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/routes.css">
+  <link rel="stylesheet" href="/css/member.css">
+  <script src="/js/shell.js" defer></script>
+  <script src="/js/member.js" defer></script>
+  <script src="/js/session.js" defer></script>
+</head>
+<body data-protected>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="workspace">
+    <main id="main" tabindex="-1">
+      <p class="message message-error" id="session-error" role="alert" hidden></p>
+      <section id="member" hidden>
+        <header class="page-banner banner-profile">
+          <h1>My <em>profile.</em></h1>
+          <p>Manage your contact details and usual commute.</p>
+          <svg viewBox="0 0 260 88" aria-hidden="true">
+            <path class="fine" d="M8 66h244"/>
+            <path d="m18 44 22-19 22 19m-39-4v26h34V40M35 66V50h10v16"/>
+            <path d="M73 53h37q6 0 12-6l5-5q6-6 12-6h42" stroke-dasharray="3 6"/>
+            <g class="stop-mark"><circle cx="73" cy="53" r="4"/><circle cx="181" cy="36" r="4"/></g>
+            <path d="M198 66V19h29v47m0-29h14v29m-34-38h2m7 0h2m-11 10h2m7 0h2m-11 10h2m7 0h2m-10 18V56h9v10"/>
+          </svg>
+        </header>
+        <form id="profile" class="card member-form" hidden>
+          <label>Full name<input class="field" name="full_name" autocomplete="name" required maxlength="120"></label>
+          <label>Email address<input class="field" name="email" type="email" autocomplete="email" required></label>
+          <label>Home area (optional)<input class="field" name="home_area" maxlength="100"></label>
+          <label>Work or campus area (optional)<input class="field" name="work_or_campus_area" maxlength="100"></label>
+          <button class="btn btn-primary" type="submit">Save Changes</button>
+        </form>
+        <p class="message" id="notice" role="status" hidden></p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

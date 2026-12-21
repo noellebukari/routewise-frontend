@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-GH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Live Updates · RouteWise Commute</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/community.css">
+  <script src="/js/shell.js" defer></script>
+  <script src="/js/script.js" defer></script>
+  <script src="/js/community.js" defer></script>
+  <script src="/js/session.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="workspace">
+    <main id="main" tabindex="-1">
+      <p class="message message-error" id="session-error" role="alert" hidden></p>
+      <header class="page-banner banner-live">
+        <h1>Live <em>updates.</em></h1>
+        <p>Commuter reports from the last 24 hours across Accra.</p>
+        <svg viewBox="0 0 260 88" aria-hidden="true">
+          <path class="fine" d="M4 55h74c48 0 46-38 94-38h84M4 77h74c48 0 46-38 94-38h84"/>
+          <path stroke-dasharray="5 6" d="M4 66h74c48 0 46-38 94-38h84"/>
+          <g class="stop-mark"><circle cx="44" cy="66" r="5"/><circle cx="125" cy="47" r="6"/><circle cx="214" cy="28" r="5"/></g>
+          <circle cx="125" cy="47" r="2" fill="currentColor"/>
+          <path d="M115 35q10-9 20 0m-26-6q16-15 32 0"/>
+        </svg>
+      </header>
+      <a class="link-button mobile-report" href="#report">Report a delay</a>
+      <div class="live-layout">
+        <section id="report" class="card" tabindex="-1">
+          <h2>Report a delay</h2>
+          <p id="report-status" role="status">Checking your session…</p>
+          <a id="report-login" class="btn btn-primary" hidden>Sign in to report</a>
+          <form id="report-form" hidden>
+            <label>Route<select class="field" name="route" required></select></label>
+            <label>Update type
+              <select class="field" name="report_type" required>
+                <option value="">Choose a type</option>
+                <option>Traffic</option><option>Queue</option><option>Delay</option>
+              </select>
+            </label>
+            <label>Estimated delay in minutes (optional)
+              <input class="field" type="number" min="1" max="2147483647" name="estimated_delay">
+            </label>
+            <label>Description
+              <textarea class="field" rows="3" maxlength="500" required name="description" placeholder="What’s happening on this route?"></textarea>
+            </label>
+            <button class="btn btn-primary">Submit report</button>
+          </form>
+          <p id="report-feedback" role="status" hidden></p>
+        </section>
+        <section class="recent">
+          <div class="section-head">
+            <h2>Recent reports</h2>
+            <button class="link-button" id="reload-feed">Refresh</button>
+          </div>
+          <div class="feed" id="community-results" aria-live="polite"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en-GH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contribute a route · RouteWise Commute</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/routes.css">
+  <link rel="stylesheet" href="/css/member.css">
+  <script src="/js/shell.js" defer></script>
+  <script src="/js/member.js" defer></script>
+  <script src="/js/session.js" defer></script>
+</head>
+<body data-protected>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="workspace">
+    <main id="main" tabindex="-1">
+      <p class="message message-error" id="session-error" role="alert" hidden></p>
+      <section id="member" hidden>
+        <header class="page-banner banner-contribute">
+          <h1>Contribute a <em>route.</em></h1>
+          <p>Share a journey you know. An administrator will review it before publication.</p>
+          <svg viewBox="0 0 260 88" aria-hidden="true">
+            <path d="M36 66h94a10 10 0 0 0 0-20h-17a10 10 0 0 1 0-20h47c26 0 28 23 64 23" stroke-dasharray="1 7" stroke-width="3"/>
+            <g class="fine"><ellipse cx="36" cy="66" rx="18" ry="5"/><ellipse cx="224" cy="49" rx="18" ry="5"/></g>
+            <g fill="var(--sage)">
+              <path d="M36 64Q21 48 21 40a15 15 0 0 1 30 0q0 8-15 24Z"/>
+              <path fill="var(--apricot)" d="M224 47q-15-16-15-24a15 15 0 0 1 30 0q0 8-15 24Z"/>
+            </g>
+            <g class="stop-mark"><circle cx="36" cy="40" r="5"/><circle cx="224" cy="23" r="5"/></g>
+          </svg>
+        </header>
+        <form id="contribute" class="card member-form" hidden>
+          <label>Origin<input class="field" name="origin" maxlength="120" required></label>
+          <label>Destination<input class="field" name="destination" maxlength="120" required></label>
+          <label class="wide">Transport mode
+            <select class="field" name="transit_mode" required>
+              <option value="">Choose a mode</option>
+              <option>Tro-tro</option><option>Shared Taxi</option><option>Bus</option>
+            </select>
+          </label>
+          <label>Typical fare (GHS)<input class="field" name="typical_fare" inputmode="decimal" required placeholder="0.00"></label>
+          <label>Travel time (minutes)<input class="field" name="travel_time" type="number" min="1" max="2147483647" required></label>
+          <label class="wide">Peak-hour notes<textarea class="field" rows="3" name="peak_hour_note" maxlength="500" required></textarea></label>
+          <button class="btn btn-primary" type="submit">Submit Route</button>
+        </form>
+        <p class="message" id="notice" role="status" hidden></p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

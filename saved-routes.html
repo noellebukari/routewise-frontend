@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en-GH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saved routes · RouteWise Commute</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/routes.css">
+  <link rel="stylesheet" href="/css/member.css">
+  <script src="/js/shell.js" defer></script>
+  <script src="/js/bookmarks.js" defer></script>
+  <script src="/js/script.js" defer></script>
+  <script src="/js/member.js" defer></script>
+  <script src="/js/session.js" defer></script>
+</head>
+<body data-protected>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="workspace">
+    <main id="main" tabindex="-1">
+      <p class="message message-error" id="session-error" role="alert" hidden></p>
+      <section id="member" hidden>
+        <header class="page-banner banner-saved">
+          <h1>Saved <em>routes.</em></h1>
+          <p>Your favourite journeys, most recently saved first.</p>
+          <svg viewBox="0 0 260 88" aria-hidden="true">
+            <path class="fine" d="M8 72h84c40 0 40-40 80-40h80"/>
+            <path d="M25 62h62c40 0 40-40 80-40h67"/>
+            <g class="stop-mark"><circle cx="25" cy="62" r="6"/><circle cx="234" cy="22" r="6"/></g>
+            <path class="stop-mark" d="M113 67V22q0-5 5-5h24q5 0 5 5v45l-17-11Z"/>
+            <path d="M123 28h14" class="fine"/>
+          </svg>
+        </header>
+        <p class="disclaimer" hidden>Demo routes use illustrative fares and travel times.</p>
+        <div id="saved-list" aria-live="polite">Loading saved routes…</div>
+        <div class="empty-state" id="no-saves" hidden>
+          <svg class="icon" aria-hidden="true"><use href="/icons.svg#bookmark"/></svg>
+          <strong>No saved routes yet.</strong>
+          <p>Bookmark a route to find it here.</p>
+          <a href="/explore.html" class="btn btn-primary">Explore Routes</a>
+        </div>
+        <p class="save-feedback" role="status" hidden></p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

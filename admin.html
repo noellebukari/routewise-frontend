@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-GH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Dashboard · RouteWise Commute</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/admin.css">
+  <script defer src="/js/shell.js"></script>
+  <script defer src="/js/admin.js"></script>
+  <script defer src="/js/session.js"></script>
+</head>
+<body data-protected>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="workspace">
+    <main id="main" tabindex="-1">
+      <p id="session-error" class="message message-error" role="alert" hidden></p>
+      <div id="dashboard" hidden>
+        <header class="page-banner banner-admin">
+          <h1>Admin <em>Dashboard</em></h1>
+          <svg viewBox="0 0 320 52" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 37h72q10 0 18-8l9-9q7-7 17-7h88q10 0 18 8l8 8q8 8 18 8h60"/>
+            <path d="M142 13h18q10 0 18 8l8 8q8 8 18 8h48" stroke-dasharray="3 5"/>
+            <g fill="var(--ivory)"><circle cx="6" cy="37" r="5"/><circle cx="76" cy="37" r="4"/>
+              <circle cx="142" cy="13" r="5"/><circle cx="208" cy="13" r="4"/>
+              <circle cx="252" cy="37" r="4"/><circle cx="312" cy="37" r="6" fill="var(--apricot)"/></g>
+          </svg>
+        </header>
+        <section aria-label="Overview" class="stats">
+          <div class="card"><svg class="icon" aria-hidden="true"><use href="/icons.svg#route"/></svg>Total Routes<strong id="total_routes"></strong></div>
+          <div class="card"><svg class="icon" aria-hidden="true"><use href="/icons.svg#activity"/></svg>Total Delay Reports Logged<strong id="total_delay_reports"></strong></div>
+          <div class="card"><svg class="icon" aria-hidden="true"><use href="/icons.svg#user"/></svg>Active Commuters<strong id="active_commuters"></strong>
+            <small>Commuters who signed in within the last 30 days</small>
+          </div>
+        </section>
+        <div class="switcher" role="group" aria-label="Manage">
+          <button data-section="pending" aria-pressed="true">Pending Routes <span id="pending-count"></span></button>
+          <button data-section="routes" aria-pressed="false">All Routes</button>
+          <button data-section="reports" aria-pressed="false">Delay Reports</button>
+          <button data-section="safety-guides" aria-pressed="false">Safety Guide</button>
+        </div>
+        <div class="tools">
+          <label id="filter" hidden>Status
+            <select id="status" class="field">
+              <option value="">All statuses</option>
+              <option value="pending">Pending</option>
+              <option value="approved">Approved</option>
+              <option value="rejected">Rejected</option>
+            </select>
+          </label>
+          <button id="add-tip" class="btn btn-primary" hidden>Add tip</button>
+          <button id="refresh-admin" class="link-button"><svg class="icon" aria-hidden="true"><use href="/icons.svg#refresh-cw"/></svg>Refresh</button>
+        </div>
+        <p id="feedback" role="status" hidden></p>
+        <div id="records" class="card" aria-live="polite"></div>
+      </div>
+    </main>
+  </div>
+  <dialog id="editor" aria-labelledby="editor-title" class="card">
+    <form>
+      <h2 id="editor-title"></h2>
+      <p id="warning" hidden></p>
+      <fieldset id="route-fields">
+        <label>Origin<input class="field" name="origin" required maxlength="120"></label>
+        <label>Destination<input class="field" name="destination" required maxlength="120"></label>
+        <label>Transport mode<select class="field" name="transit_mode">
+          <option>Tro-tro</option><option>Shared Taxi</option><option>Bus</option>
+        </select></label>
+        <label>Typical fare (GHS)<input class="field" name="typical_fare" inputmode="decimal" required></label>
+        <label>Travel time (minutes)<input class="field" type="number" min="1" name="travel_time" required></label>
+        <label>Peak-hour notes<textarea class="field" name="peak_hour_note" rows="3" required maxlength="500"></textarea></label>
+      </fieldset>
+      <fieldset id="guide-fields">
+        <label>Title<input class="field" name="title" required maxlength="120"></label>
+        <label>Category<select class="field" name="category">
+          <option>Boarding Safety</option><option>Personal Belongings</option><option>Fares and Change</option>
+          <option>First-Time Riders</option><option>Commuter Etiquette</option>
+        </select></label>
+        <label>Content<textarea class="field" name="content" rows="5" required></textarea></label>
+      </fieldset>
+      <p id="editor-error" class="message message-error" role="alert" hidden></p>
+      <div class="tools">
+        <button type="button" id="cancel" class="btn btn-secondary" autofocus>Cancel</button>
+        <button type="submit" class="btn btn-primary"></button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en-GH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Safety Guide · RouteWise Commute</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/community.css">
+  <script src="/js/shell.js" defer></script>
+  <script src="/js/script.js" defer></script>
+  <script src="/js/community.js" defer></script>
+  <script src="/js/session.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="workspace">
+    <main id="main" tabindex="-1">
+      <p class="message message-error" id="session-error" role="alert" hidden></p>
+      <header class="page-banner banner-guide">
+        <h1>Safety <em>guide.</em></h1>
+        <p>Practical tips for safer, more considerate journeys.</p>
+        <svg viewBox="0 0 260 88" aria-hidden="true">
+          <path class="fine" d="M6 32h248M6 65h248"/>
+          <path d="M6 48h44m159 0h45" stroke-dasharray="6 7"/>
+          <path d="M65 39l-5 19m18-19-5 19m18-19-5 19m18-19-5 19m69-19-5 19m18-19-5 19m18-19-5 19m18-19-5 19" stroke-width="6" opacity=".48"/>
+          <path class="stop-mark" d="M131 9q11 9 26 11v23q0 20-26 34-26-14-26-34V20q15-2 26-11Z"/>
+          <path d="m119 42 8 8 16-17" stroke-width="3"/>
+        </svg>
+      </header>
+      <div class="guide-tools">
+        <label>Category
+          <select id="category" class="field">
+            <option value="">All categories</option>
+            <option>Boarding Safety</option>
+            <option>Personal Belongings</option>
+            <option>Fares and Change</option>
+            <option>First-Time Riders</option>
+            <option>Commuter Etiquette</option>
+          </select>
+        </label>
+        <button class="link-button" id="clear-category">Clear filter</button>
+      </div>
+      <div id="community-results" class="guides" aria-live="polite"></div>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,68 @@
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 24px 0 32px; }
+.stats .card {
+  padding: 22px; background: var(--sage); border: 0; box-shadow: none;
+  color: var(--petrol); font-size: .925rem; font-weight: 600;
+}
+.stats .card:nth-child(2) { background: var(--apricot); }
+.stats .card:last-child { background: var(--blue); }
+.stats .icon { float: right; margin: 1px 0 6px 8px; }
+.stats strong { display: block; margin: 12px 0 4px; font: 600 2.65rem/1.1 var(--font); letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
+.stats small { display: block; color: #405653; font-size: .825rem; font-weight: 400; }
+.switcher, .tools, .actions, #filter { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.switcher { gap: 20px; border-bottom: 1px solid var(--line); }
+.switcher button { padding: 12px 2px; font-weight: 600; color: var(--muted); border-bottom: 3px solid transparent; }
+.switcher button:hover { color: var(--petrol); }
+.switcher button[aria-pressed=true] { border-color: var(--petrol); color: var(--petrol); }
+#pending-count { display: inline-block; padding: 2px 8px; margin-left: 3px; border-radius: 20px; background: var(--petrol); color: white; font-size: .8rem; }
+.tools { justify-content: space-between; margin: 12px 0; }
+#refresh-admin { margin-left: auto; }
+#feedback { margin-bottom: 16px; }
+#dashboard select, #editor select { appearance: auto; }
+#filter select { width: auto; min-height: 44px; }
+#records { overflow: hidden; }
+#records > p { padding: 40px 20px; text-align: center; color: var(--petrol); font-weight: 500; }
+table { width: 100%; border-collapse: collapse; text-align: left; font-size: .925rem; }
+th, td { padding: 20px 14px; overflow-wrap: anywhere; }
+th { padding-block: 14px; color: var(--petrol); background: #eef2ee; font-size: .83rem; font-weight: 600; }
+td { border-top: 1px solid var(--line); vertical-align: middle; line-height: 1.55; }
+td:first-child { font-weight: 600; color: var(--petrol); }
+td small { display: block; color: var(--muted); margin-top: 4px; font-size: .87rem; font-weight: 400; }
+td:last-child { width: 1%; }
+.actions { width: 176px; display: grid; grid-template-columns: 1fr 1fr; }
+.actions button { justify-content: center; min-height: 40px; border: 1px solid var(--line); border-radius: 10px; font-size: .86rem; }
+.actions button:hover { background: var(--sage); text-decoration: none; }
+.actions .primary-action { color: white; background: var(--petrol); border-color: var(--petrol); }
+.actions .primary-action:hover { background: #245960; }
+.actions .danger { border-color: transparent; color: #883e30; }
+.actions .danger:hover { background: var(--apricot); }
+.actions button:only-child { grid-column: 1 / -1; }
+.badge { display: inline-block; text-transform: capitalize; }
+.badge[data-state=approved], .badge[data-state=unflagged] { background: var(--sage); }
+.badge[data-state=rejected], .badge[data-state=flagged] { background: var(--apricot); }
+#editor { margin: auto; width: min(92vw, 520px); max-height: 92dvh; padding: 24px; color: var(--petrol); }
+#editor::backdrop { background: rgb(23 63 70 / 36%); }
+#editor fieldset { border: 0; padding: 0; min-width: 0; }
+#editor label { display: grid; gap: 4px; font-size: .9rem; font-weight: 600; margin-top: 12px; }
+#editor .field { min-height: 44px; font: 400 1rem var(--font); resize: vertical; }
+#editor .tools { margin-bottom: 0; }
+#editor p { margin-top: 16px; overflow-wrap: anywhere; }
+@media (max-width: 800px), (min-width: 961px) and (max-width: 1110px) {
+  table, tbody, tr, td { display: block; }
+  thead { position: absolute; clip-path: inset(50%); width: 1px; overflow: hidden; }
+  tr { padding: 18px; }
+  tr + tr { border-top: 1px solid var(--line); }
+  td, td:last-child { border: 0; padding: 4px 0; width: auto; }
+  .actions { width: 100%; margin-top: 8px; }
+  .actions button { min-height: 44px; }
+  .switcher { font-size: .9rem; gap: 12px; }
+}
+@media (max-width: 680px) {
+  .stats { grid-template-columns: 1fr; gap: 10px; margin: 20px 0; }
+  .stats .card { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 0 12px; padding: 14px 18px; }
+  .stats .icon, .stats strong { margin: 0; }
+  .stats strong { font-size: 1.9rem; }
+  .stats small { grid-column: 2 / -1; }
+  .switcher { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+  .switcher button { padding: 10px 0; }
+  .switcher button[aria-pressed=true] { background: var(--sage); border-radius: 10px; border-color: transparent; }
+}
