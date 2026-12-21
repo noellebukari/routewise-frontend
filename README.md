@@ -15,8 +15,12 @@ The frontend and Node.js API are served by the same Render web service. The sour
 
 ## Login Details
 
-- **Demo commuter email** — `routewise.demo@example.com`
-- **Demo commuter password** — Shared privately with the assessor.
+| Demo account | Email | Access |
+| --- | --- | --- |
+| Commuter | `routewise.demo@example.com` | Profile, saved routes, route contributions, and delay reporting |
+| Admin | `routewise.admin@example.com` | Admin Dashboard, route approval, report moderation, and safety guide management |
+
+Both demo passwords are provided privately to the assessor.
 
 ## Feature Checklist
 
