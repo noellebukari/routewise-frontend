@@ -17,7 +17,7 @@ function element(tag, text, className) {
 }
 
 async function getList(url, signal) {
-  const response = await fetch(url, { signal, cache: 'no-store' });
+  const response = await fetch(publicApiUrl(url), { signal, cache: 'no-store', credentials: 'omit' });
   if (!response.ok) throw new Error('Request failed');
   const data = await response.json();
   if (!Array.isArray(data)) throw new Error('Expected a list');
@@ -35,16 +35,16 @@ function routeRow(route) {
     <div class="route-line">
       <button class="route-toggle" type="button" aria-expanded="false">
         <span class="vehicle"><svg class="icon" aria-hidden="true"><use/></svg></span>
-        <span class="journey"><span class="from"></span><svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow-right"/></svg><span class="to"></span></span>
+        <span class="journey"><span class="from"></span><svg class="icon" aria-hidden="true"><use href="icons.svg#arrow-right"/></svg><span class="to"></span></span>
         <span class="transport"></span>
-        <span class="duration"><svg class="icon" aria-hidden="true"><use href="/icons.svg#clock-3"/></svg><span></span></span>
+        <span class="duration"><svg class="icon" aria-hidden="true"><use href="icons.svg#clock-3"/></svg><span></span></span>
         <strong class="fare"></strong>
-        <svg class="icon expand" aria-hidden="true"><use href="/icons.svg#chevron-down"/></svg>
+        <svg class="icon expand" aria-hidden="true"><use href="icons.svg#chevron-down"/></svg>
       </button>
     </div>
     <div class="route-detail" hidden></div>`;
   const icon = vehicles[route.transit_mode];
-  row.querySelector('use').setAttribute('href', '/icons.svg#' + icon);
+  row.querySelector('use').setAttribute('href', 'icons.svg#' + icon);
   if (icon === 'bus-front') row.querySelector('.vehicle').classList.add('bus');
   if (icon === 'car') row.querySelector('.vehicle').classList.add('taxi');
   row.querySelector('.from').textContent = route.origin;
@@ -74,10 +74,10 @@ function routeRow(route) {
 
 async function loadDetail(id, panel, signal) {
   panel.textContent = 'Loading route details…';
-  const path = '/api/routes/' + id;
+  const path = publicApiUrl('/api/routes/' + id);
   try {
     const [response, updates] = await Promise.all([
-      fetch(path, { signal }),
+      fetch(path, { signal, credentials: 'omit' }),
       getList(path + '/reports', signal).catch(() => null)
     ]);
     if (!response.ok) throw new Error();
@@ -87,7 +87,7 @@ async function loadDetail(id, panel, signal) {
     const stops = element('div', '', 'schematic');
     const line = element('span', '');
     line.innerHTML = '<svg class="icon" aria-hidden="true"><use/></svg>';
-    line.querySelector('use').setAttribute('href', '/icons.svg#' + vehicles[route.transit_mode]);
+    line.querySelector('use').setAttribute('href', 'icons.svg#' + vehicles[route.transit_mode]);
     stops.append(element('strong', route.origin), line, element('strong', route.destination));
     const note = route.peak_hour_note.replace(/^\[DEMO - illustrative fare (?:only|and time)\]\s*/, '');
     info.append(stops, element('p', route.transit_mode + ' · ' + fare(route) + ' · ' + route.travel_time + ' min'),
@@ -103,7 +103,7 @@ async function loadDetail(id, panel, signal) {
         'Reports unavailable. Reopen this route to try again.'));
     }
     const reportLink = element('a', 'Report a delay', 'link-button');
-    reportLink.href = '/live-updates.html?route=' + route.id + '#report';
+    reportLink.href = 'live-updates.html?route=' + route.id + '#report';
     live.append(reportLink);
     panel.replaceChildren(info, live);
   } catch {

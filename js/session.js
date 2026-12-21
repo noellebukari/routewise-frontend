@@ -23,7 +23,7 @@ function showAccount(user) {
 }
 
 function signInAgain() {
-  location.replace('/login.html?next=' + encodeURIComponent(location.pathname));
+  location.replace('login.html?next=' + encodeURIComponent(location.pathname));
 }
 
 function showSessionError(text) {
@@ -33,6 +33,13 @@ function showSessionError(text) {
 
 async function checkSession() {
   sessionError.hidden = true;
+  if (isPages) {
+    if (document.body.hasAttribute('data-protected')) {
+      const page = location.pathname.replace(/^\/routewise-frontend\/?/, '/');
+      return location.replace(renderUrl(page + location.search + location.hash));
+    }
+    return showAccount(null);
+  }
   try {
     const response = await fetch('/api/auth/session', { cache: 'no-store' });
     if (!response.ok) throw new Error();
@@ -54,7 +61,7 @@ async function logout() {
   try {
     const response = await fetch('/api/auth/logout', { method: 'POST' });
     if (!response.ok) throw new Error();
-    if (document.body.hasAttribute('data-protected')) return location.replace('/');
+    if (document.body.hasAttribute('data-protected')) return location.replace('index.html');
     showAccount(null);
     document.querySelector('.guest-links a').focus();
   } catch {

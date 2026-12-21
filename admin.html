@@ -4,12 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Admin Dashboard · RouteWise Commute</title>
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/css/style.css">
-  <link rel="stylesheet" href="/css/admin.css">
-  <script defer src="/js/shell.js"></script>
-  <script defer src="/js/admin.js"></script>
-  <script defer src="/js/session.js"></script>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script src="js/config.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <script defer src="js/shell.js"></script>
+  <script defer src="js/admin.js"></script>
+  <script defer src="js/session.js"></script>
 </head>
 <body data-protected>
   <a class="skip" href="#main">Skip to content</a>
@@ -28,9 +29,9 @@
           </svg>
         </header>
         <section aria-label="Overview" class="stats">
-          <div class="card"><svg class="icon" aria-hidden="true"><use href="/icons.svg#route"/></svg>Total Routes<strong id="total_routes"></strong></div>
-          <div class="card"><svg class="icon" aria-hidden="true"><use href="/icons.svg#activity"/></svg>Total Delay Reports Logged<strong id="total_delay_reports"></strong></div>
-          <div class="card"><svg class="icon" aria-hidden="true"><use href="/icons.svg#user"/></svg>Active Commuters<strong id="active_commuters"></strong>
+          <div class="card"><svg class="icon" aria-hidden="true"><use href="icons.svg#route"/></svg>Total Routes<strong id="total_routes"></strong></div>
+          <div class="card"><svg class="icon" aria-hidden="true"><use href="icons.svg#activity"/></svg>Total Delay Reports Logged<strong id="total_delay_reports"></strong></div>
+          <div class="card"><svg class="icon" aria-hidden="true"><use href="icons.svg#user"/></svg>Active Commuters<strong id="active_commuters"></strong>
             <small>Commuters who signed in within the last 30 days</small>
           </div>
         </section>
@@ -50,7 +51,7 @@
             </select>
           </label>
           <button id="add-tip" class="btn btn-primary" hidden>Add tip</button>
-          <button id="refresh-admin" class="link-button"><svg class="icon" aria-hidden="true"><use href="/icons.svg#refresh-cw"/></svg>Refresh</button>
+          <button id="refresh-admin" class="link-button"><svg class="icon" aria-hidden="true"><use href="icons.svg#refresh-cw"/></svg>Refresh</button>
         </div>
         <p id="feedback" role="status" hidden></p>
         <div id="records" class="card" aria-live="polite"></div>

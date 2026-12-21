@@ -14,7 +14,7 @@ function guideCard(guide) {
   };
   const label = element('span', '', 'badge');
   label.innerHTML = '<svg class="icon" aria-hidden="true"><use/></svg>';
-  label.querySelector('use').setAttribute('href', '/icons.svg#' + icons[guide.category]);
+  label.querySelector('use').setAttribute('href', 'icons.svg#' + icons[guide.category]);
   label.append(guide.category);
   card.append(label, element('h2', guide.title), element('p', guide.content));
   return card;
@@ -63,7 +63,8 @@ loadCommunity();
 
 function loginForReport(id) {
   const query = /^[1-9]\d*$/.test(id) ? '?route=' + id : '';
-  return '/login.html?next=' + encodeURIComponent('/live-updates.html' + query + '#report');
+  const reportPage = appUrl('live-updates.html' + query + '#report');
+  return appUrl('login.html') + '?next=' + encodeURIComponent(reportPage);
 }
 
 let routeListRequest;

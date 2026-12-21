@@ -123,7 +123,7 @@ const bookmarks = (() => {
     button.className = expanded ? 'bookmark btn btn-secondary' : 'bookmark icon-button';
     button.dataset.save = route.id;
     button.dataset.journey = route.origin + ' to ' + route.destination;
-    button.innerHTML = '<svg class="icon" aria-hidden="true"><use href="/icons.svg#bookmark"/></svg>';
+    button.innerHTML = '<svg class="icon" aria-hidden="true"><use href="icons.svg#bookmark"/></svg>';
     if (expanded) button.append(document.createElement('span'));
     button.addEventListener('click', () => toggle(route));
     update(button);

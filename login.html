@@ -4,14 +4,15 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Sign In · RouteWise Commute</title>
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/css/style.css">
-    <link rel="stylesheet" href="/css/auth.css">
-    <script src="/js/auth.js" defer></script>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <script src="js/config.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <script src="js/auth.js" defer></script>
   </head>
   <body class="auth-page">
     <aside class="auth-scene">
-      <a class="brand" href="/" aria-label="RouteWise home">
+        <a class="brand" href="index.html" aria-label="RouteWise home">
           <svg viewBox="0 0 40 40" aria-hidden="true">
             <rect width="40" height="40" rx="11" fill="currentColor"/>
             <g stroke="white" stroke-width="2.6" fill="none">
@@ -23,19 +24,20 @@
           RouteWise
         </a>
       <p>Accra, at<br><em>your pace.</em></p>
-      <img src="/accra-commute.svg" alt="">
+      <img src="accra-commute.svg" alt="">
     </aside>
     <main class="auth-main">
       <div class="auth-content">
-        <a class="back-link" href="/"><svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow-left"/></svg>Back to home</a>
+        <a class="back-link" href="index.html"><svg class="icon" aria-hidden="true"><use href="icons.svg#arrow-left"/></svg>Back to home</a>
         <h1>Welcome <em>back.</em></h1>
         <p class="auth-copy">Sign in to access your saved routes and manage your commute.</p>
+        <p class="auth-note">On GitHub Pages, account actions open the full RouteWise app on Render.</p>
         <form id="auth-form" method="post" action="/api/auth/login" novalidate>
           <p id="notice" role="status" tabindex="-1" hidden></p>
           <div class="form-group">
             <label for="email">Email address</label>
             <div class="input-wrap">
-              <svg class="icon" aria-hidden="true"><use href="/icons.svg#mail"/></svg>
+              <svg class="icon" aria-hidden="true"><use href="icons.svg#mail"/></svg>
               <input class="field" id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required maxlength="254" aria-describedby="email-error">
             </div>
             <p class="field-error" id="email-error" hidden></p>
@@ -43,15 +45,15 @@
           <div class="form-group">
             <label for="password">Password</label>
             <div class="input-wrap">
-              <svg class="icon" aria-hidden="true"><use href="/icons.svg#lock-keyhole"/></svg>
+              <svg class="icon" aria-hidden="true"><use href="icons.svg#lock-keyhole"/></svg>
               <input class="field" id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required aria-describedby="password-error">
-              <button class="icon-button reveal" type="button" aria-controls="password" aria-label="Show password"><svg class="icon" aria-hidden="true"><use href="/icons.svg#eye"/></svg></button>
+          <button class="icon-button reveal" type="button" aria-controls="password" aria-label="Show password"><svg class="icon" aria-hidden="true"><use href="icons.svg#eye"/></svg></button>
             </div>
             <p class="field-error" id="password-error" hidden></p>
           </div>
-          <button class="btn btn-primary" type="submit">Sign In<svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow-right"/></svg></button>
+        <button class="btn btn-primary" type="submit">Sign In<svg class="icon" aria-hidden="true"><use href="icons.svg#arrow-right"/></svg></button>
         </form>
-        <p class="auth-switch">New to RouteWise? <a href="/register.html">Create an account</a></p>
+        <p class="auth-switch">New to RouteWise? <a href="register.html">Create an account</a></p>
       </div>
     </main>
   </body>

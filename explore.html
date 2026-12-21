@@ -4,15 +4,16 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Explore Routes · RouteWise Commute</title>
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-    <link rel="preload" href="/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/fonts/dmsans.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/css/style.css">
-    <link rel="stylesheet" href="/css/routes.css">
-    <script src="/js/shell.js" defer></script>
-    <script src="/js/bookmarks.js" defer></script>
-    <script src="/js/script.js" defer></script>
-    <script src="/js/session.js" defer></script>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <script src="js/config.js"></script>
+    <link rel="preload" href="fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/dmsans.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/routes.css">
+    <script src="js/shell.js" defer></script>
+    <script src="js/bookmarks.js" defer></script>
+    <script src="js/script.js" defer></script>
+    <script src="js/session.js" defer></script>
   </head>
   <body class="directory">
     <a class="skip" href="#main">Skip to content</a>
@@ -24,7 +25,7 @@
             <h1 id="directory-title">Explore <em>routes.</em></h1>
             <p>Compare fares, journey times and transport options across Accra.</p>
           </div>
-          <img src="/transit-map.svg" alt="">
+          <img src="transit-map.svg" alt="">
         </section>
         <form class="filters card" id="finder" role="search" aria-label="Filter routes">
           <div class="places">
@@ -32,7 +33,7 @@
               <input class="field" name="origin" list="origin-options" placeholder="Where from?" autocomplete="off" maxlength="120">
             </label>
             <button type="button" class="icon-button" id="swap" aria-label="Swap locations" title="Swap locations">
-              <svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow-up-down"/></svg>
+              <svg class="icon" aria-hidden="true"><use href="icons.svg#arrow-up-down"/></svg>
             </button>
             <label>Destination
               <input class="field" name="destination" list="destination-options" placeholder="Where to?" autocomplete="off" maxlength="120">
@@ -41,14 +42,14 @@
           
           <label>Transport mode
             <span class="mode">
-              <svg class="icon" aria-hidden="true"><use href="/icons.svg#bus-front"/></svg>
+              <svg class="icon" aria-hidden="true"><use href="icons.svg#bus-front"/></svg>
               <select name="transit_mode">
                 <option value="">All modes</option>
                 <option>Tro-tro</option>
                 <option>Shared Taxi</option>
                 <option>Bus</option>
               </select>
-              <svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron-down"/></svg>
+              <svg class="icon" aria-hidden="true"><use href="icons.svg#chevron-down"/></svg>
             </span>
           </label>
           <div class="prices">
@@ -60,7 +61,7 @@
             </label>
           </div>
           <button type="submit" class="btn btn-primary">
-            <svg class="icon" aria-hidden="true"><use href="/icons.svg#search"/></svg>Search
+            <svg class="icon" aria-hidden="true"><use href="icons.svg#search"/></svg>Search
           </button>
           <p id="fare-error" role="alert" hidden></p>
         <datalist id="origin-options"></datalist>
@@ -87,7 +88,7 @@
       <p>Sign in to keep this route handy for your next trip.</p>
       <form method="dialog">
         <button class="btn btn-secondary">Not now</button>
-        <a class="btn btn-primary" href="/login.html">Sign In</a>
+        <a class="btn btn-primary" href="login.html">Sign In</a>
       </form>
     </dialog>
   </body>

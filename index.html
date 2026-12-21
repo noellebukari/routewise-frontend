@@ -4,15 +4,16 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Overview · RouteWise Commute</title>
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-    <link rel="preload" href="/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/fonts/dmsans.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/css/style.css">
-    <link rel="stylesheet" href="/css/routes.css">
-    <script src="/js/shell.js" defer></script>
-    <script src="/js/bookmarks.js" defer></script>
-    <script src="/js/script.js" defer></script>
-    <script src="/js/session.js" defer></script>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <script src="js/config.js"></script>
+    <link rel="preload" href="fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/dmsans.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/routes.css">
+    <script src="js/shell.js" defer></script>
+    <script src="js/bookmarks.js" defer></script>
+    <script src="js/script.js" defer></script>
+    <script src="js/session.js" defer></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -33,27 +34,27 @@
                 <input name="origin" list="origin-options" placeholder="Where from?" autocomplete="off" maxlength="120">
               </label>
               <button type="button" id="swap" class="icon-button" aria-label="Swap locations" title="Swap locations">
-                <svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow-up-down"/></svg>
+                <svg class="icon" aria-hidden="true"><use href="icons.svg#arrow-up-down"/></svg>
               </button>
               <label class="stop">
-                <svg class="icon" aria-hidden="true"><use href="/icons.svg#map-pin"/></svg>
+                <svg class="icon" aria-hidden="true"><use href="icons.svg#map-pin"/></svg>
                 <span>Destination</span>
                 <input name="destination" list="destination-options" placeholder="Where to?" autocomplete="off" maxlength="120">
               </label>
             </div>
             <div class="actions">
               <label class="mode">
-                <svg class="icon" aria-hidden="true"><use href="/icons.svg#bus-front"/></svg>
+                <svg class="icon" aria-hidden="true"><use href="icons.svg#bus-front"/></svg>
                 <select aria-label="Transport mode" name="transit_mode">
                   <option value="">All modes</option>
                   <option>Tro-tro</option>
                   <option>Shared Taxi</option>
                   <option>Bus</option>
                 </select>
-                <svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron-down"/></svg>
+                <svg class="icon" aria-hidden="true"><use href="icons.svg#chevron-down"/></svg>
               </label>
               <button class="btn btn-primary" type="submit">
-                <svg class="icon" aria-hidden="true"><use href="/icons.svg#search"/></svg>Find Routes
+                <svg class="icon" aria-hidden="true"><use href="icons.svg#search"/></svg>Find Routes
               </button>
             </div>
           <datalist id="origin-options"></datalist>
@@ -63,46 +64,46 @@
             <div class="section-head">
               <h2 id="updates-title"><span class="signal"></span>Live Updates</h2>
               <button class="icon-button" id="refresh" aria-label="Refresh updates" title="Refresh updates">
-                <svg class="icon" aria-hidden="true"><use href="/icons.svg#refresh-cw"/></svg>
+                <svg class="icon" aria-hidden="true"><use href="icons.svg#refresh-cw"/></svg>
               </button>
             </div>
             <div id="reports" role="status">Loading updates…</div>
-            <a class="link-button" href="/live-updates.html">View all updates<svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow-right"/></svg></a>
-            <img src="/accra.svg" alt="" width="480" height="150">
+            <a class="link-button" href="live-updates.html">View all updates<svg class="icon" aria-hidden="true"><use href="icons.svg#arrow-right"/></svg></a>
+            <img src="accra.svg" alt="" width="480" height="150">
           </section>
         </div>
         <section id="saved-preview" hidden>
           <div class="section-head">
             <h2>Saved Routes</h2>
-            <a class="link-button" href="/saved-routes.html">View all saved routes<svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow-right"/></svg></a>
+            <a class="link-button" href="saved-routes.html">View all saved routes<svg class="icon" aria-hidden="true"><use href="icons.svg#arrow-right"/></svg></a>
           </div>
           <div id="favourites" role="status"></div>
         </section>
         <section id="explore" tabindex="-1" aria-labelledby="route-title">
           <div class="section-head">
             <h2 id="route-title">Explore Routes</h2>
-            <a class="link-button" id="show-all" href="/explore.html">View all routes<svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow-right"/></svg></a>
+            <a class="link-button" id="show-all" href="explore.html">View all routes<svg class="icon" aria-hidden="true"><use href="icons.svg#arrow-right"/></svg></a>
           </div>
           <div id="results" aria-live="polite" aria-busy="true">Loading routes…</div>
           <p class="disclaimer" hidden>Demo routes use illustrative fares and travel times.</p>
         </section>
         <div class="home-panels">
           <section>
-            <h2><svg class="icon" aria-hidden="true"><use href="/icons.svg#shield-check"/></svg>Safety Guide</h2>
+            <h2><svg class="icon" aria-hidden="true"><use href="icons.svg#shield-check"/></svg>Safety Guide</h2>
             <div id="spotlight">Loading tip…</div>
-            <a class="link-button" href="/safety-guide.html">Read the guide <svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow-right"/></svg></a>
+            <a class="link-button" href="safety-guide.html">Read the guide <svg class="icon" aria-hidden="true"><use href="icons.svg#arrow-right"/></svg></a>
           </section>
           <section>
-            <h2><svg class="icon" aria-hidden="true"><use href="/icons.svg#circle-plus"/></svg>Know a route we’re missing?</h2>
+            <h2><svg class="icon" aria-hidden="true"><use href="icons.svg#circle-plus"/></svg>Know a route we’re missing?</h2>
             <p>Share the fare, travel time and peak-hour details with other commuters.</p>
-            <a class="link-button" href="/contribute.html">Contribute a Route <svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow-right"/></svg></a>
+            <a class="link-button" href="contribute.html">Contribute a Route <svg class="icon" aria-hidden="true"><use href="icons.svg#arrow-right"/></svg></a>
           </section>
         </div>
         <footer class="home-footer">
-          <a class="brand" href="/"><img src="/favicon.svg" width="28" height="28" alt="">RouteWise</a>
-          <a href="/explore.html">Explore Routes</a>
-          <a href="/live-updates.html">Live Updates</a>
-          <a href="/safety-guide.html">Safety Guide</a>
+          <a class="brand" href="index.html"><img src="favicon.svg" width="28" height="28" alt="">RouteWise</a>
+          <a href="explore.html">Explore Routes</a>
+          <a href="live-updates.html">Live Updates</a>
+          <a href="safety-guide.html">Safety Guide</a>
         </footer>
       </main>
     </div>
@@ -112,7 +113,7 @@
       <p>Sign in to keep this route handy for your next trip.</p>
       <form method="dialog">
         <button class="btn btn-secondary">Not now</button>
-        <a class="btn btn-primary" href="/login.html">Sign In</a>
+        <a class="btn btn-primary" href="login.html">Sign In</a>
       </form>
     </dialog>
   </body>

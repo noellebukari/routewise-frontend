@@ -44,6 +44,7 @@
 .back-link:hover, .auth-switch a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .auth-content h1 { color: var(--ink); font-size: clamp(2rem, 3.35vw, 2.875rem); }
 .auth-copy { color: var(--muted); margin: 12px 0 28px; line-height: 1.55; text-wrap: pretty; }
+.auth-note { color: var(--muted); font-size: .84rem; margin: -14px 0 8px; }
 #auth-form { display: grid; gap: 18px; }
 #auth-form .btn { margin-top: 6px; }
 #auth-form .btn .icon { width: 18px; }
@@ -81,7 +82,7 @@
   .auth-scene .brand { margin: 0; padding: 22px 6vw; font-size: 1.22rem; }
   .auth-scene .brand svg { width: 32px; }
   .auth-scene p { display: none; }
-  .auth-scene img { order: 1; content: url('/accra.svg'); max-height: none; height: auto; }
+  .auth-scene img { order: 1; content: url('../accra.svg'); max-height: none; height: auto; }
   .auth-main { flex: 1; padding: 20px 6vw 28px; }
   .back-link { position: absolute; right: 6vw; top: 16px; margin: 0; font-size: .83rem; }
   .auth-content h1 { font-size: clamp(1.85rem, 9vw, 2.6rem); }
